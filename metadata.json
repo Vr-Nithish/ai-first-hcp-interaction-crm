@@ -1,0 +1,6 @@
+{
+  "name": "AI-First HCP Interaction CRM",
+  "description": "Enterprise pharmaceutical CRM HCP interaction module with structured logging, conversational AI assistant powered by LangGraph & Groq (with Gemini live fallback), and action item extraction.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

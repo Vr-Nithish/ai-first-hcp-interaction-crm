@@ -1,0 +1,65 @@
+========================================================================
+                      AI-FIRST HCP CRM ARCHITECTURE
+========================================================================
+
+                         [ Medical Representative ]
+                                      │
+              ┌───────────────────────┴───────────────────────┐
+              ▼                                               ▼
+     Structured UI Form                                Conversational AI Chat
+      (React & Redux)                                  (FastAPI/Express API)
+              │                                               │
+              │                                               ▼
+              │                                     [ LangGraph StateGraph ]
+              │                                               │
+              │      ┌────────────────────────────────────────┼────────────────────────────────────────┐
+              │      ▼ (Planner)                              ▼ (Router)                               ▼ (Tool Executor)
+              │   Analyze Intent                          Route to Tool Block                       Execute CRM Action Node
+              │      │                                        │                                        │
+              │      └────────────────────────────────────────┼────────────────────────────────────────┘
+              │                                               ▼
+              │                                     Extract CRM Entities &
+              │                                      Automate Suggestions
+              │                                               │
+              ▼                                               ▼
+       ┌──────────────┐                               ┌──────────────┐
+       │   POST/PUT   │                               │   POST/PUT   │
+       │ Interaction  │                               │  Extract /   │
+       │    Ledger    │                               │  Log / Edit  │
+       └──────┬───────┘                               └──────┬───────┘
+              │                                               │
+              ▼                                               ▼
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │                           Express Server App                            │
+  │                         (Port 3000 Ingress Node)                        │
+  └───────────────────────────────────┬─────────────────────────────────────┘
+                                      │
+                                      ▼
+                        ┌───────────────────────────┐
+                        │    PostgreSQL Database    │
+                        │ (Durable Ledger Storage)  │
+                        └───────────────────────────┘
+
+========================================================================
+                       LANGGRAPH STATE TRANSITIONS
+========================================================================
+
+       [ START ]
+           │
+           ▼
+     [ planner ]  ➔➔ (Analyzes meeting text and decides intent)
+           │
+           ▼
+      [ router ]  ➔➔ (Extracts doctor name, hospital, samples, and topics)
+           │
+           ▼
+  [ tool_executor ]  ➔➔ (Executes Log, Edit, Search, Follow-up, or Insights tool)
+           │
+           ▼
+      [ memory ]  ➔➔ (Fetches historical preference data on doctor)
+           │
+           ▼
+ [ response_generator ] ➔➔ (Creates conversational summary & suggested bullets)
+           │
+           ▼
+        [ END ]

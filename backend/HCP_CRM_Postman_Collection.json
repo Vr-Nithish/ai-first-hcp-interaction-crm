@@ -1,0 +1,156 @@
+{
+  "info": {
+    "_postman_id": "8c37d04a-8994-436f-870b-8d7681fbf7a0",
+    "name": "AI-First HCP Interaction CRM API",
+    "description": "API routes for the pharmaceutical medical representative interaction logging platform.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Root Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Interactions",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/interactions",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "interactions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Log New Interaction",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"hcpId\": \"hcp-1\",\n  \"hcpName\": \"Dr. Evelyn Martinez\",\n  \"hospital\": \"St. Jude Heart Institute\",\n  \"type\": \"Face-to-Face\",\n  \"date\": \"2026-07-08\",\n  \"time\": \"14:30\",\n  \"duration\": 30,\n  \"attendees\": [\"Dr. Evelyn Martinez\", \"Nithish (Medical Rep)\"],\n  \"topics\": [\"Repatha Efficacy\"],\n  \"summary\": \"Met with Dr. Martinez. She discussed lipid trial outcomes and requested samples.\",\n  \"materialsShared\": [\"FOURIER Trial Paper\"],\n  \"samplesDistributed\": [\n    {\n      \"product\": \"Repatha 140mg/mL Syringe\",\n      \"quantity\": 3\n    }\n  ],\n  \"sentiment\": \"very-positive\",\n  \"outcomes\": \"Agreed to prescribe Repatha for high-risk cardiac patient segments.\",\n  \"followupActions\": \"Send follow-up details and coordinate samples next week.\",\n  \"aiSuggestedFollowups\": [\"Email the FOURIER trial PDF link.\"]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/interactions",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "interactions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Search Past Meetings",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/search?q=Repatha",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "Repatha"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "HCP Clinical Insights",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/api/insights/hcp-1",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "insights",
+            "hcp-1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Conversational AI Agent Copilot (LangGraph)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Today I had a great meeting with Dr. Sarah Jenkins at Apollo Children Hospital. We spoke about pediatric vaccine supply. She was really receptive. I left 2 boxes of vaccine samples. Follow up next Monday to check in.\",\n  \"history\": []\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8000/api/chat",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "chat"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
